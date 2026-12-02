@@ -1,0 +1,136 @@
+---
+title: "Quiz 4"
+author: "Amanda Mae Woodward"
+date: "2026-11-24"
+output: html_document
+---
+
+Instructions: Fix the code below so that all code runs and you can knit your file. 
+
+1. 
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+library(viridis)
+
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm, color=island))+geom_point()+scale_color_viridis(option="mako", discrete=TRUE)+theme(legend.position="top")
+```
+
+2. load the penguins data set from R and create a scatter plot with a regression line that includes the variables sex and bill length and change the shape of each data point
+```{r}
+ggplot(penguins, aes(bill_depth_mm, bill_length_mm, color = sex))+geom_point(shape = 4)+
+  geom_smooth(method = "lm")
+#2.note: you all should have access to spotify data from a prior assignment. 
+```
+
+3.
+```{r}
+library(readr)
+spotifyDat <- read_csv("spotifyDat Fall26.csv")
+
+spotifyDatWide <- pivot_wider(spotifyDat, id_cols = c("artist"), names_from="song", values_from="song") 
+
+```
+
+4. 
+```{r}
+ggplot(spotifyDat, aes(as.factor(artist), fill = as.factor(artist)))+ geom_bar(color= "black")+ theme(axis.text.x = element_text(angle = 90, size = 4))+ labs(x= "Artist", y= "Number of Songs", title= "Artsist's Number of Songs")
+```
+
+5.
+
+```{r}
+ggplot(spotifyDat, aes(popularity, tempo, color = danceability)) + geom_point() + scale_color_viridis()
+```
+
+6. Makes new column in mtcars dataset that distinguishes if a car is fuel efficient or not
+```{r}
+data(mtcars)
+mtcars$fuelEfficient<-NA
+
+for (car in 1:nrow(mtcars)) {
+  if (mtcars$mpg[car] > 20) {
+    mtcars$fuelEfficient[car] <- "Yes"
+  }
+   else {
+    mtcars$fuelEfficient<- "No"
+   }
+}
+print(mtcars$fuelefficient)
+
+```
+
+7.create a facet wrap graph to generate a scatterplot of mpg and hp based on the number of cylinders a car has
+```{r}
+data(mtcars)
+
+ggplot(mtcars,aes(mpg,hp,color=cyl)) + geom_point() + theme_minimal() + facet_wrap(~cyl)
+```
+
+8.
+```{r}
+ggplot(mtcars, aes(mpg, hp))+geom_bar(stat = "identity")
+```
+
+
+9. scenario: Change the column names of the sleep dataset.
+```{r}
+data(sleep)
+colnames(sleep)[1]<- "extra sleep"
+```
+
+10. Create a bar graph seperated and fully colored in by gender
+
+```{r}
+ggplot(starwars, aes(eye_color, fill=gender))+geom_bar()+theme(axis.text.x = element_text(angle = 90))+facet_wrap(~gender)
+```
+
+11.
+```{r}
+library(modeest)
+starwars %>% summarize(meanMass = mean(mass, na.rm=TRUE), medianMass = median(mass, na.rm=TRUE), modeMass = mfv(mass, na.rm=TRUE))
+```
+
+12.
+```{r}
+ggplot(starwars, aes(x = height, y = mass, color = species)) +
+  geom_point() +
+  scale_color_viridis(discrete = TRUE, option = "magma", name = "species ")
+```
+
+13. Create and save a function that divides all numbers in a column by 10. Test it on the starwars mass column.
+```{r}
+divByTen<- function(number){number/10}
+starwars$mass<- divByTen(starwars$mass)
+```
+
+14.
+```{r}
+avgmass <- mean(starwars$mass, na.rm=TRUE)
+avgmass
+```
+
+15.
+```{r}
+ggplot(diamonds, aes(price, fill= cut))+ geom_histogram()
+
+```
+
+16.
+```{r}
+a1 <- aov(price ~ cut*color, data = diamonds)
+summary(a1)
+```
+
+17.
+```{r}
+ChickWeightWide <- ChickWeight |>
+  pivot_wider(id_cols=c("Chick", "Diet"), names_from = "Time", values_from = "weight", names_prefix = "Day")
+
+```
+
+18.
+```{r}
+billboard |>
+  separate(date.entered, into=c("year", "month", "day"), sep="-")
+```
